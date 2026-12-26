@@ -41,7 +41,56 @@
 ### Step 14: 
   Stop
 # Program:
+#include <stdio.h>
+
+void validateDate(void);
+
+int main(void) {
+    validateDate();
+    return 0;
+}
+
+void validateDate(void) {
+    int day, month, year;
+    int maxDays;
+    int isLeap;
+
+    printf("Enter date (DD MM YYYY): ");
+    if (scanf("%d %d %d", &day, &month, &year) != 3) {
+        printf("Invalid input format. Please enter three integers.\n");
+        return;
+    }
+
+    if (year < 1) {
+        printf("Invalid date: year must be a positive number.\n");
+        return;
+    }
+
+    if (month < 1 || month > 12) {
+        printf("Invalid date: month must be between 1 and 12.\n");
+        return;
+    }
+
+    isLeap = (year % 400 == 0) || (year % 4 == 0 && year % 100 != 0);
+
+    if (month == 2) {
+        maxDays = isLeap ? 29 : 28;
+    } else if (month == 4 || month == 6 || month == 9 || month == 11) {
+        maxDays = 30;
+    } else {
+        maxDays = 31;
+    }
+
+    if (day >= 1 && day <= maxDays) {
+        printf("%02d/%02d/%04d is a valid date.\n", day, month, year);
+    } else {
+        printf("%02d/%02d/%04d is an invalid date (max days for month %d is %d).\n",
+               day, month, year, month, maxDays);
+    }
+}
 # Output:
+<img width="532" height="91" alt="Screenshot 2026-12-26 075534" src="https://github.com/user-attachments/assets/2d405573-bc3c-4a33-934f-ba5ed7f1af30" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -89,7 +138,45 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 13: 
   Stop
 # Program:
+#include <stdio.h>
+
+double findMax(double a, double b);
+double findMin(double a, double b);
+
+int main(void) {
+    double num1, num2;
+    double maximum, minimum;
+
+    printf("Enter two numbers: ");
+    if (scanf("%lf %lf", &num1, &num2) != 2) {
+        printf("Invalid input. Please enter two numeric values.\n");
+        return 1;
+    }
+
+    if (num1 == num2) {
+        printf("Both numbers are equal: %.2f\n", num1);
+        return 0;
+    }
+
+    maximum = findMax(num1, num2);
+    minimum = findMin(num1, num2);
+
+    printf("Maximum: %.2f\n", maximum);
+    printf("Minimum: %.2f\n", minimum);
+
+    return 0;
+}
+
+double findMax(double a, double b) {
+    return (a > b) ? a : b;
+}
+
+double findMin(double a, double b) {
+    return (a < b) ? a : b;
+}
 # Output:
+<img width="422" height="113" alt="Screenshot 2026-12-26 075724" src="https://github.com/user-attachments/assets/8a201e21-b14b-4277-89b6-0de289d7598a" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -137,7 +224,64 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11: 
  Stop
 # Program:
+#include <stdio.h>
+
+float celsiusToFahrenheit(float celsius);
+float fahrenheitToCelsius(float fahrenheit);
+
+int main(void) {
+    int choice;
+    float inputTemp, result;
+
+    printf("1. Celsius to Fahrenheit\n");
+    printf("2. Fahrenheit to Celsius\n");
+    printf("Select conversion (1 or 2): ");
+
+    if (scanf("%d", &choice) != 1) {
+        printf("Invalid choice input.\n");
+        return 1;
+    }
+
+    switch (choice) {
+        case 1:
+            printf("Enter temperature in Celsius: ");
+            if (scanf("%f", &inputTemp) != 1) {
+                printf("Invalid temperature input.\n");
+                return 1;
+            }
+            result = celsiusToFahrenheit(inputTemp);
+            printf("%.2f C = %.2f F\n", inputTemp, result);
+            break;
+
+        case 2:
+            printf("Enter temperature in Fahrenheit: ");
+            if (scanf("%f", &inputTemp) != 1) {
+                printf("Invalid temperature input.\n");
+                return 1;
+            }
+            result = fahrenheitToCelsius(inputTemp);
+            printf("%.2f F = %.2f C\n", inputTemp, result);
+            break;
+
+        default:
+            printf("Invalid choice. Enter 1 or 2.\n");
+            return 1;
+    }
+
+    return 0;
+}
+
+float celsiusToFahrenheit(float celsius) {
+    return (celsius * 9.0f / 5.0f) + 32.0f;
+}
+
+float fahrenheitToCelsius(float fahrenheit) {
+    return (fahrenheit - 32.0f) * 5.0f / 9.0f;
+}
+
 # Output:
+<img width="483" height="202" alt="Screenshot 2026-12-26 080250" src="https://github.com/user-attachments/assets/6c028693-c745-4f78-9262-2bd21551b96a" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -185,7 +329,73 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 7: 
   Stop
 # Program:
+#include <stdio.h>
+
+void spiralPrint(int rows, int cols, int arr[rows][cols]);
+
+int main(void) {
+    int rows, cols;
+
+    printf("Enter number of rows and columns: ");
+    if (scanf("%d %d", &rows, &cols) != 2 || rows < 1 || cols < 1) {
+        printf("Invalid dimensions. Both must be positive integers.\n");
+        return 1;
+    }
+
+    int arr[rows][cols];
+
+    printf("Enter the elements of the %dx%d matrix:\n", rows, cols);
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            if (scanf("%d", &arr[i][j]) != 1) {
+                printf("Invalid element input.\n");
+                return 1;
+            }
+        }
+    }
+
+    printf("Spiral order: ");
+    spiralPrint(rows, cols, arr);
+
+    return 0;
+}
+
+void spiralPrint(int rows, int cols, int arr[rows][cols]) {
+    int top = 0;
+    int bottom = rows - 1;
+    int left = 0;
+    int right = cols - 1;
+
+    while (top <= bottom && left <= right) {
+        for (int j = left; j <= right; j++) {
+            printf("%d ", arr[top][j]);
+        }
+        top++;
+
+        for (int i = top; i <= bottom; i++) {
+            printf("%d ", arr[i][right]);
+        }
+        right--;
+
+        if (top <= bottom) {
+            for (int j = right; j >= left; j--) {
+                printf("%d ", arr[bottom][j]);
+            }
+            bottom--;
+        }
+
+        if (left <= right) {
+            for (int i = bottom; i >= top; i--) {
+                printf("%d ", arr[i][left]);
+            }
+            left++;
+        }
+    }
+    printf("\n");
+}
 # Output:
+<img width="537" height="308" alt="Screenshot 2026-12-26 080612" src="https://github.com/user-attachments/assets/2a530f42-6039-4e14-baa7-dd3e83c30323" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -220,7 +430,56 @@ To build a C program to convert a string as described above, using a user-define
 ### Step 6: 
  Stop
 # Program:
+#include <ctype.h>
+#include <stdio.h>
+#include <string.h>
+
+#define MAX_LEN 256
+
+void convertFirstCLastC(char str[]);
+
+int main(void) {
+    char str[MAX_LEN];
+
+    printf("Enter a string: ");
+    if (fgets(str, sizeof(str), stdin) == NULL) {
+        printf("Failed to read input.\n");
+        return 1;
+    }
+
+    str[strcspn(str, "\n")] = '\0';
+
+    convertFirstCLastC(str);
+    printf("Converted string: %s\n", str);
+
+    return 0;
+}
+
+void convertFirstCLastC(char str[]) {
+    int i = 0;
+
+    while (str[i] != '\0') {
+        while (str[i] != '\0' && isspace((unsigned char)str[i])) {
+            i++;
+        }
+
+        if (str[i] == '\0') {
+            break;
+        }
+
+        int start = i;
+        while (str[i] != '\0' && !isspace((unsigned char)str[i])) {
+            i++;
+        }
+        int end = i - 1;
+
+        str[start] = (char)toupper((unsigned char)str[start]);
+        str[end] = (char)toupper((unsigned char)str[end]);
+    }
+}
 # Output:
+<img width="451" height="175" alt="Screenshot 2026-12-26 080810" src="https://github.com/user-attachments/assets/619dd96e-df90-4bbe-bf27-43b0a378e51a" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
